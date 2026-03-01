@@ -1,0 +1,25 @@
+{
+  "TICKET-5001": {
+    "ticket_id": "TICKET-5001",
+    "order_id": "1234",
+    "status": "open",
+    "priority": "high",
+    "category": "shipping_delay",
+    "description": "Customer concerned about delayed delivery",
+    "created_date": "2026-01-03 09:30:00",
+    "assigned_to": "Support Team",
+    "customer_email": "john.doe@email.com"
+  },
+  "TICKET-5002": {
+    "ticket_id": "TICKET-5002",
+    "order_id": "5678",
+    "status": "resolved",
+    "priority": "medium",
+    "category": "product_question",
+    "description": "Question about laptop stand compatibility",
+    "created_date": "2026-01-02 14:20:00",
+    "resolved_date": "2026-01-02 16:45:00",
+    "assigned_to": "Support Team",
+    "customer_email": "jane.smith@email.com"
+  }
+}

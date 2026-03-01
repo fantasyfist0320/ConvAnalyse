@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ConvoAnalyse Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        .conversation-selector {
+            background: var(--dark);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            color: white;
+            font-size: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #10b98120; color: var(--success); }
+        .badge-warning { background: #f59e0b20; color: var(--warning); }
+        .badge-danger { background: #ef444420; color: var(--danger); }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 16px;
+        }
+
+        .wide-chart {
+            grid-column: span 2;
+        }
+
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .emotion-item {
+            background: var(--dark);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .emotion-emoji {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .emotion-label {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .emotion-percent {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .timeline-events {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .event {
+            background: var(--dark);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .event-time {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .event-action {
+            font-weight: 600;
+            color: var(--primary);
+            margin: 4px 0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        .risk-indicator {
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(90deg, var(--success) 0%, var(--warning) 50%, var(--danger) 100%);
+            border-radius: 6px;
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .risk-marker {
+            position: absolute;
+            width: 4px;
+            height: 20px;
+            background: white;
+            top: -4px;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .refresh-indicator {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>📊 Analytics Dashboard</h1>
+                <p style="color: #94a3b8; margin-top: 4px;">Real-time conversation insights and metrics</p>
+            </div>
+            <select id="conversationSelector" class="conversation-selector" onchange="loadConversation()">
+                <option value="">Select a conversation...</option>
+            </select>
+        </div>
+
+        <div id="dashboardContent" class="loading">
+            Select a conversation to view analytics
+        </div>
+
+        <div id="refresh-indicator" class="refresh-indicator" style="display: none;">
+            ↻ Auto-refreshing...
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let currentConversationId = null;
+        let charts = {};
+        let refreshInterval = null;
+
+        // Load conversations on page load
+        loadConversations();
+
+        async function loadConversations() {
+            try {
+                const response = await fetch(`${API_BASE}/conversations/`);
+                const data = await response.json();
+                
+                const selector = document.getElementById('conversationSelector');
+                selector.innerHTML = '<option value="">Select a conversation...</option>';
+                
+                data.forEach(conv => {
+                    const option = document.createElement('option');
+                    option.value = conv.id;
+                    option.textContent = `${conv.title} (ID: ${conv.id})`;
+                    selector.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading conversations:', error);
+            }
+        }
+
+        async function loadConversation() {
+            const selector = document.getElementById('conversationSelector');
+            currentConversationId = selector.value;
+            
+            if (!currentConversationId) {
+                document.getElementById('dashboardContent').innerHTML = '<div class="loading">Select a conversation to view analytics</div>';
+                if (refreshInterval) clearInterval(refreshInterval);
+                return;
+            }
+
+            // Start auto-refresh
+            if (refreshInterval) clearInterval(refreshInterval);
+            refreshInterval = setInterval(loadDashboardData, 5000);
+            
+            loadDashboardData();
+        }
+
+        async function loadDashboardData() {
+            if (!currentConversationId) return;
+
+            document.getElementById('refresh-indicator').style.display = 'block';
+
+            try {
+                // Fetch analytics data
+                const [timeline, topics, snapshot] = await Promise.all([
+                    fetch(`${API_BASE}/analytics/${currentConversationId}/timeline`).then(r => r.json()).catch(() => null),
+                    fetch(`${API_BASE}/analytics/${currentConversationId}/topics`).then(r => r.json()).catch(() => null),
+                    fetch(`${API_BASE}/analytics/${currentConversationId}/snapshot`).then(r => r.json()).catch(() => null)
+                ]);
+
+                renderDashboard(timeline, topics, snapshot);
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                document.getElementById('dashboardContent').innerHTML = '<div class="loading">Error loading analytics data. Ensure conversation has messages.</div>';
+            } finally {
+                setTimeout(() => {
+                    document.getElementById('refresh-indicator').style.display = 'none';
+                }, 500);
+            }
+        }
+
+        function renderDashboard(timeline, topics, snapshot) {
+            if (!timeline || timeline.error) {
+                document.getElementById('dashboardContent').innerHTML = '<div class="loading">No analytics data available yet. Start chatting to generate insights.</div>';
+                return;
+            }
+
+            const content = `
+                <div class="grid">
+                    <!-- Current Satisfaction -->
+                    <div class="card">
+                        <div class="card-header">Current Satisfaction</div>
+                        <div class="metric">
+                            <span class="metric-label">Overall Score</span>
+                            <span class="metric-value" style="color: ${getSatisfactionColor(snapshot?.satisfaction || 50)}">${Math.round(snapshot?.satisfaction || 50)}%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Trend</span>
+                            <span class="badge ${getTrendBadge(snapshot?.trend || 'stable')}">${snapshot?.trend || 'stable'}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Frustration Level</span>
+                            <span class="metric-value" style="color: ${getFrustrationColor(snapshot?.frustration || 0)}">${Math.round(snapshot?.frustration || 0)}%</span>
+                        </div>
+                    </div>
+
+                    <!-- Risk Assessment -->
+                    <div class="card">
+                        <div class="card-header">Risk Assessment</div>
+                        <div class="metric">
+                            <span class="metric-label">Churn Risk</span>
+                            <span class="metric-value" style="color: ${getRiskColor(snapshot?.churn_risk || 0)}">${Math.round(snapshot?.churn_risk || 0)}%</span>
+                        </div>
+                        <div class="risk-indicator">
+                            <div class="risk-marker" style="left: ${snapshot?.churn_risk || 0}%"></div>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Escalation Likelihood</span>
+                            <span class="metric-value" style="color: ${getRiskColor(snapshot?.escalation_likelihood || 0)}">${Math.round(snapshot?.escalation_likelihood || 0)}%</span>
+                        </div>
+                    </div>
+
+                    <!-- Satisfaction Timeline -->
+                    <div class="card wide-chart">
+                        <div class="card-header">Satisfaction & Sentiment Timeline</div>
+                        <div class="chart-container">
+                            <canvas id="satisfactionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Emotion Distribution -->
+                    <div class="card">
+                        <div class="card-header">Emotion Distribution</div>
+                        <div class="emotion-grid">
+                            ${renderEmotions(snapshot?.emotions || {})}
+                        </div>
+                    </div>
+
+                    <!-- Frustration Timeline -->
+                    <div class="card">
+                        <div class="card-header">Frustration Level Over Time</div>
+                        <div class="chart-container">
+                            <canvas id="frustrationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Topic Evolution -->
+                    <div class="card wide-chart">
+                        <div class="card-header">Topic Evolution</div>
+                        <div class="chart-container">
+                            <canvas id="topicChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Agent Actions -->
+                    <div class="card">
+                        <div class="card-header">Agent Actions Timeline</div>
+                        <div class="timeline-events">
+                            ${renderActions(timeline.agent_actions || [])}
+                        </div>
+                    </div>
+
+                    <!-- Intent Distribution -->
+                    <div class="card">
+                        <div class="card-header">Intent Analysis</div>
+                        <div class="chart-container">
+                            <canvas id="intentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('dashboardContent').innerHTML = content;
+
+            // Render charts
+            renderSatisfactionChart(timeline);
+            renderFrustrationChart(timeline);
+            renderTopicChart(topics);
+            renderIntentChart(timeline);
+        }
+
+        function renderSatisfactionChart(timeline) {
+            const ctx = document.getElementById('satisfactionChart');
+            if (charts.satisfaction) charts.satisfaction.destroy();
+            
+            charts.satisfaction = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: timeline.timestamps.map(t => new Date(t).toLocaleTimeString()),
+                    datasets: [
+                        {
+                            label: 'Satisfaction Score',
+                            data: timeline.satisfaction_scores,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Sentiment Score',
+                            data: timeline.sentiment_scores.map(s => (s + 1) * 50),
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true, labels: { color: '#e2e8f0' } }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 100,
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        x: { 
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderFrustrationChart(timeline) {
+            const ctx = document.getElementById('frustrationChart');
+            if (charts.frustration) charts.frustration.destroy();
+            
+            charts.frustration = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: timeline.timestamps.map(t => new Date(t).toLocaleTimeString()),
+                    datasets: [{
+                        label: 'Frustration Level',
+                        data: timeline.frustration_levels,
+                        backgroundColor: timeline.frustration_levels.map(f => 
+                            f > 70 ? '#ef4444' : f > 40 ? '#f59e0b' : '#10b981'
+                        )
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        x: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTopicChart(topics) {
+            const ctx = document.getElementById('topicChart');
+            if (charts.topic) charts.topic.destroy();
+            
+            if (!topics || topics.error || !topics.topics || topics.topics.length === 0) {
+                ctx.parentElement.innerHTML = '<div style="padding: 40px; text-align: center; color: #64748b;">No topic data available yet</div>';
+                return;
+            }
+
+            const datasets = topics.topics.map((topic, idx) => ({
+                label: topic.name,
+                data: topic.weights,
+                borderColor: getColorForIndex(idx),
+                tension: 0.4
+            }));
+
+            charts.topic = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: topics.topics[0]?.timeline.map(t => new Date(t).toLocaleTimeString()) || [],
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true, labels: { color: '#e2e8f0' } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        x: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderIntentChart(timeline) {
+            const ctx = document.getElementById('intentChart');
+            if (charts.intent) charts.intent.destroy();
+            
+            const intentCounts = {};
+            timeline.intents.forEach(intent => {
+                intentCounts[intent] = (intentCounts[intent] || 0) + 1;
+            });
+
+            charts.intent = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(intentCounts),
+                    datasets: [{
+                        data: Object.values(intentCounts),
+                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true, labels: { color: '#e2e8f0' } }
+                    }
+                }
+            });
+        }
+
+        function renderEmotions(emotions) {
+            const emotionEmojis = {
+                joy: '😊',
+                sadness: '😢',
+                anger: '😠',
+                fear: '😨',
+                surprise: '😲',
+                disgust: '🤢',
+                neutral: '😐'
+            };
+
+            return Object.entries(emotions).map(([emotion, value]) => `
+                <div class="emotion-item">
+                    <div class="emotion-emoji">${emotionEmojis[emotion] || '😐'}</div>
+                    <div class="emotion-label">${emotion}</div>
+                    <div class="emotion-percent">${Math.round(value * 100)}%</div>
+                </div>
+            `).join('');
+        }
+
+        function renderActions(actions) {
+            if (!actions || actions.length === 0) {
+                return '<div style="padding: 20px; text-align: center; color: #64748b;">No agent actions yet</div>';
+            }
+
+            return actions.map((action, idx) => `
+                <div class="event">
+                    <div class="event-time">Message #${idx + 1}</div>
+                    <div class="event-action">${action || 'No action taken'}</div>
+                </div>
+            `).join('');
+        }
+
+        function getSatisfactionColor(score) {
+            if (score >= 70) return '#10b981';
+            if (score >= 40) return '#f59e0b';
+            return '#ef4444';
+        }
+
+        function getFrustrationColor(score) {
+            if (score >= 70) return '#ef4444';
+            if (score >= 40) return '#f59e0b';
+            return '#10b981';
+        }
+
+        function getRiskColor(score) {
+            if (score >= 70) return '#ef4444';
+            if (score >= 40) return '#f59e0b';
+            return '#10b981';
+        }
+
+        function getTrendBadge(trend) {
+            if (trend === 'improving') return 'badge-success';
+            if (trend === 'declining') return 'badge-danger';
+            return 'badge-warning';
+        }
+
+        function getColorForIndex(idx) {
+            const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+            return colors[idx % colors.length];
+        }
+    </script>
+</body>
+</html>

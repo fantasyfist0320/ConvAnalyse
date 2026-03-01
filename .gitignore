@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# environment variables
+.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+convoanalyse.db
+conversations.db
+
+# Logs
+logs/
+*.log
+PROJECT_REPORT.md

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConvAnalyze - Customer Conversational Intelligence</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">ConvAnalyze</h1>
+                <p class="app-subtitle">v2.0.0</p>
+                <div class="ai-toggle-container">
+                    <label class="ai-toggle-label">
+                        <input type="checkbox" id="aiAgentToggle" class="ai-toggle-checkbox" checked>
+                        <span class="ai-toggle-slider"></span>
+                        <span class="ai-toggle-text">AI Agent</span>
+                    </label>
+                    <span id="aiAgentStatus" class="ai-status-indicator active">ON</span>
+                </div>
+            </div>
+            
+            <button id="newConversationBtn" class="btn btn-primary btn-new-conversation">
+                <span class="icon">+</span> New Conversation
+            </button>
+            
+            <div class="conversations-list">
+                <h3>Recent Conversations</h3>
+                <ul id="conversationsList" class="list">
+                    <!-- Conversations will be added here dynamically -->
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h2 id="conversationTitle">New Conversation</h2>
+                    <p id="conversationStatus" class="status-badge">Active</p>
+                </div>
+                <div class="header-right">
+                    <input type="text" id="channelSelect" class="channel-select" placeholder="Select channel..." value="chat">
+                    <button id="closeConversationBtn" class="btn btn-secondary" style="display: none;">Close</button>
+                </div>
+            </header>
+            
+            <!-- Chat Messages Area -->
+            <div class="chat-container">
+                <div id="messagesContainer" class="messages-container">
+                    <div class="welcome-message">
+                        <h3>Welcome to ConvoAnalyse</h3>
+                        <p>Start a new conversation or select one from the sidebar to begin analyzing customer interactions with AI-powered insights.</p>
+                    </div>
+                </div>
+                
+                <!-- Analysis Panel -->
+                <div id="analysisPanel" class="analysis-panel" style="display: none;">
+                    <h3>Conversation Analysis</h3>
+                    <div class="analysis-content">
+                        <div class="analysis-item">
+                            <label>Sentiment:</label>
+                            <span id="sentimentScore" class="sentiment-badge">—</span>
+                        </div>
+                        <div class="analysis-item">
+                            <label>Intent:</label>
+                            <span id="intentScore">—</span>
+                        </div>
+                        <div class="analysis-item">
+                            <label>Quality Score:</label>
+                            <span id="qualityScore">—</span>
+                        </div>
+                        <div class="analysis-item">
+                            <label>Topics:</label>
+                            <div id="topicsTags" class="tags-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="sender-selector">
+                    <select id="senderType" class="sender-select">
+                        <option value="user">Customer</option>
+                        <option value="agent">Agent</option>
+                        <option value="system">System</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <textarea 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="Type your message here..." 
+                        rows="1"
+                    ></textarea>
+                    <button id="voiceTalkBtn" class="btn btn-voice" title="Talk to Agent" style="min-width: 50px;">
+                        <span id="voiceIcon">🎤</span>
+                    </button>
+                    <button id="sendBtn" class="btn btn-primary btn-send">
+                        <span>Send</span>
+                        <span class="icon">→</span>
+                    </button>
+                </div>
+                <small class="help-text" id="inputHelpText">Press Ctrl+Enter or click Send to post message</small>
+                
+                <!-- Voice Controls (hidden by default) -->
+                <div id="voiceControls" class="voice-controls" style="display: none;">
+                    <div class="voice-status">
+                        <span class="voice-indicator" id="voiceIndicator"></span>
+                        <span id="voiceStatusText">Connecting...</span>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button id="voiceEndBtn" class="btn btn-secondary btn-sm">📞 End Call</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal for Creating Conversation -->
+    <div id="newConversationModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Conversation</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newConversationForm">
+                    <div class="form-group">
+                        <label for="newConversationTitle">Conversation Title</label>
+                        <input 
+                            type="text" 
+                            id="newConversationTitle" 
+                            name="title" 
+                            placeholder="e.g., Customer Support - Invoice Issue"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="newConversationChannel">Channel</label>
+                        <select id="newConversationChannel" name="channel" required>
+                            <option value="chat">Chat</option>
+                            <option value="email">Email</option>
+                            <option value="voice">Voice</option>
+                            <option value="social">Social Media</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn">Cancel</button>
+                <button class="btn btn-primary" id="createConversationBtn">Create</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

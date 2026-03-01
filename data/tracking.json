@@ -1,0 +1,66 @@
+{
+  "TRK789456123": {
+    "tracking_number": "TRK789456123",
+    "carrier": "FedEx",
+    "order_id": "1234",
+    "status": "in_transit",
+    "current_location": "Distribution Center - Oakland, CA",
+    "estimated_delivery": "2026-01-06",
+    "history": [
+      {
+        "date": "2025-12-30 09:15:00",
+        "location": "Warehouse - San Jose, CA",
+        "status": "Order picked up",
+        "description": "Package picked up by carrier"
+      },
+      {
+        "date": "2025-12-30 14:30:00",
+        "location": "Sorting Facility - San Francisco, CA",
+        "status": "In transit",
+        "description": "Package arrived at sorting facility"
+      },
+      {
+        "date": "2026-01-02 08:45:00",
+        "location": "Distribution Center - Oakland, CA",
+        "status": "In transit",
+        "description": "Package in transit to destination"
+      }
+    ]
+  },
+  "TRK123789456": {
+    "tracking_number": "TRK123789456",
+    "carrier": "UPS",
+    "order_id": "9999",
+    "status": "delivered",
+    "current_location": "Delivered - Seattle, WA",
+    "estimated_delivery": "2025-12-28",
+    "delivered_date": "2025-12-27 16:20:00",
+    "signed_by": "Recipient",
+    "history": [
+      {
+        "date": "2025-12-22 10:00:00",
+        "location": "Warehouse - Portland, OR",
+        "status": "Order picked up",
+        "description": "Package picked up by carrier"
+      },
+      {
+        "date": "2025-12-23 07:30:00",
+        "location": "Sorting Facility - Portland, OR",
+        "status": "In transit",
+        "description": "Package sorted and loaded onto truck"
+      },
+      {
+        "date": "2025-12-26 11:15:00",
+        "location": "Distribution Center - Seattle, WA",
+        "status": "Out for delivery",
+        "description": "Package out for delivery"
+      },
+      {
+        "date": "2025-12-27 16:20:00",
+        "location": "Seattle, WA 98101",
+        "status": "Delivered",
+        "description": "Package delivered and signed for"
+      }
+    ]
+  }
+}

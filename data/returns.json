@@ -1,0 +1,24 @@
+{
+  "RMA-1001": {
+    "rma_id": "RMA-1001",
+    "order_id": "9999",
+    "type": "return",
+    "status": "approved",
+    "reason": "Changed mind",
+    "items": ["SW-3000"],
+    "refund_amount": 299.99,
+    "created_date": "2025-12-28",
+    "return_label_sent": true,
+    "expected_refund_date": "2026-01-10"
+  },
+  "RMA-1002": {
+    "rma_id": "RMA-1002",
+    "order_id": "1234",
+    "type": "exchange",
+    "status": "pending",
+    "reason": "Defective product",
+    "items": ["WH-2000"],
+    "created_date": "2026-01-02",
+    "replacement_order_id": null
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "WH-2000": {
+    "sku": "WH-2000",
+    "name": "Wireless Headphones",
+    "category": "Electronics",
+    "price": 79.99,
+    "in_stock": true,
+    "stock_quantity": 45,
+    "description": "Premium wireless headphones with noise cancellation",
+    "specifications": {
+      "battery_life": "30 hours",
+      "connectivity": "Bluetooth 5.0",
+      "weight": "250g",
+      "warranty": "2 years"
+    }
+  },
+  "PC-500": {
+    "sku": "PC-500",
+    "name": "Phone Case",
+    "category": "Accessories",
+    "price": 15.99,
+    "in_stock": true,
+    "stock_quantity": 120,
+    "description": "Durable protective phone case with shock absorption",
+    "specifications": {
+      "material": "TPU + Polycarbonate",
+      "colors": ["Black", "Blue", "Red"],
+      "warranty": "1 year"
+    }
+  },
+  "LS-100": {
+    "sku": "LS-100",
+    "name": "Laptop Stand",
+    "category": "Office",
+    "price": 49.99,
+    "in_stock": true,
+    "stock_quantity": 30,
+    "description": "Adjustable aluminum laptop stand for ergonomic viewing",
+    "specifications": {
+      "material": "Aluminum",
+      "adjustable_height": "2-6 inches",
+      "max_weight": "10 lbs",
+      "warranty": "1 year"
+    }
+  },
+  "SW-3000": {
+    "sku": "SW-3000",
+    "name": "Smart Watch",
+    "category": "Wearables",
+    "price": 299.99,
+    "in_stock": false,
+    "stock_quantity": 0,
+    "expected_restock": "2026-01-15",
+    "description": "Advanced smartwatch with health tracking and GPS",
+    "specifications": {
+      "display": "1.4 inch AMOLED",
+      "battery_life": "7 days",
+      "water_resistance": "5 ATM",
+      "sensors": ["Heart rate", "SpO2", "GPS", "Accelerometer"],
+      "warranty": "2 years"
+    }
+  },
+  "WB-200": {
+    "sku": "WB-200",
+    "name": "Watch Band",
+    "category": "Accessories",
+    "price": 24.99,
+    "in_stock": true,
+    "stock_quantity": 85,
+    "description": "Premium silicone watch band compatible with most smartwatches",
+    "specifications": {
+      "material": "Medical-grade silicone",
+      "sizes": ["Small", "Medium", "Large"],
+      "colors": ["Black", "Navy", "Gray", "Rose Gold"],
+      "warranty": "6 months"
+    }
+  },
+  "BS-400": {
+    "sku": "BS-400",
+    "name": "Bluetooth Speaker",
+    "category": "Electronics",
+    "price": 89.99,
+    "in_stock": true,
+    "stock_quantity": 22,
+    "description": "Portable waterproof Bluetooth speaker with 360° sound",
+    "specifications": {
+      "battery_life": "12 hours",
+      "connectivity": "Bluetooth 5.0",
+      "waterproof": "IPX7",
+      "weight": "600g",
+      "warranty": "1 year"
+    }
+  }
+}

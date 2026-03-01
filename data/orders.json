@@ -1,0 +1,162 @@
+{
+  "1234": {
+    "order_id": "1234",
+    "customer_name": "John Doe",
+    "customer_email": "john.doe@email.com",
+    "status": "shipped",
+    "tracking_number": "TRK789456123",
+    "carrier": "FedEx",
+    "items": [
+      {
+        "name": "Wireless Headphones",
+        "quantity": 1,
+        "price": 79.99,
+        "sku": "WH-2000"
+      },
+      {
+        "name": "Phone Case",
+        "quantity": 2,
+        "price": 15.99,
+        "sku": "PC-500"
+      }
+    ],
+    "subtotal": 111.97,
+    "shipping": 5.99,
+    "tax": 9.44,
+    "total": 95.55,
+    "order_date": "2025-12-28",
+    "estimated_delivery": "2026-01-06",
+    "shipping_address": {
+      "street": "123 Main St",
+      "city": "San Francisco",
+      "state": "CA",
+      "zip": "94102",
+      "country": "USA"
+    },
+    "discount_applied": {
+      "code": "SORRY25",
+      "amount": 31.85,
+      "reason": "customer complained about delay",
+      "applied_at": "2026-01-03T10:29:09.352130"
+    },
+    "refund": {
+      "refund_id": "REF-841D512F",
+      "amount": 50.0,
+      "reason": "defective product",
+      "status": "processed",
+      "processed_at": "2026-01-03T10:29:09.352405"
+    },
+    "compensations": [
+      {
+        "comp_id": "COMP-A6956E33",
+        "type": "store_credit",
+        "value": 25.0,
+        "reason": "inconvenience apology",
+        "offered_at": "2026-01-03T10:29:09.352755"
+      }
+    ]
+  },
+  "5678": {
+    "order_id": "5678",
+    "customer_name": "Jane Smith",
+    "customer_email": "jane.smith@email.com",
+    "status": "processing",
+    "tracking_number": null,
+    "carrier": null,
+    "items": [
+      {
+        "name": "Laptop Stand",
+        "quantity": 1,
+        "price": 49.99,
+        "sku": "LS-100"
+      }
+    ],
+    "subtotal": 49.99,
+    "shipping": 0.0,
+    "tax": 4.25,
+    "total": 54.24,
+    "order_date": "2026-01-02",
+    "estimated_delivery": "2026-01-05",
+    "shipping_address": {
+      "street": "456 Oak Ave",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip": "90001",
+      "country": "USA"
+    },
+    "shipping_upgrade": {
+      "upgraded_to": "Express",
+      "reason": "customer frustrated with wait time",
+      "upgraded_at": "2026-01-03T10:29:09.352581",
+      "new_delivery": "2026-01-05"
+    }
+  },
+  "9999": {
+    "order_id": "9999",
+    "customer_name": "Bob Johnson",
+    "customer_email": "bob.johnson@email.com",
+    "status": "delivered",
+    "tracking_number": "TRK123789456",
+    "carrier": "UPS",
+    "items": [
+      {
+        "name": "Smart Watch",
+        "quantity": 1,
+        "price": 299.99,
+        "sku": "SW-3000"
+      },
+      {
+        "name": "Watch Band",
+        "quantity": 3,
+        "price": 24.99,
+        "sku": "WB-200"
+      }
+    ],
+    "subtotal": 374.96,
+    "shipping": 0.0,
+    "tax": 31.87,
+    "total": 406.83,
+    "order_date": "2025-12-20",
+    "estimated_delivery": "2025-12-28",
+    "delivered_date": "2025-12-27",
+    "shipping_address": {
+      "street": "789 Pine Rd",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98101",
+      "country": "USA"
+    }
+  },
+  "4321": {
+    "order_id": "4321",
+    "customer_name": "Alice Brown",
+    "customer_email": "alice.brown@email.com",
+    "status": "cancelled",
+    "tracking_number": null,
+    "carrier": null,
+    "items": [
+      {
+        "name": "Bluetooth Speaker",
+        "quantity": 1,
+        "price": 89.99,
+        "sku": "BS-400"
+      }
+    ],
+    "subtotal": 89.99,
+    "shipping": 5.99,
+    "tax": 8.14,
+    "total": 104.12,
+    "order_date": "2025-12-15",
+    "cancellation_date": "2025-12-16",
+    "cancellation_reason": "Customer requested cancellation",
+    "refund_amount": 104.12,
+    "refund_status": "processed",
+    "shipping_address": {
+      "street": "321 Elm St",
+      "city": "Portland",
+      "state": "OR",
+      "zip": "97201",
+      "country": "USA"
+    }
+  }
+}

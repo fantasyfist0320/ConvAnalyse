@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConvAnalyze Voice Mode</title>
+    <link rel="stylesheet" href="/static/css/voice.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Voice Assistant</h1>
+                <p class="subtitle">Real-time voice conversations powered by Pipecat Flows</p>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-indicator disconnected"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="card voice-card">
+                <div class="card-header">
+                    <h2>Live Conversation</h2>
+                </div>
+                <div class="card-body">
+                    <div class="voice-controls">
+                        <button id="connectBtn" class="btn btn-primary">
+                            <span class="icon">🎙️</span>
+                            Start Conversation
+                        </button>
+                        <button id="disconnectBtn" class="btn btn-danger" disabled>
+                            <span class="icon">■</span>
+                            End Conversation
+                        </button>
+                    </div>
+
+                    <div class="transcript-container">
+                        <h3>Transcript</h3>
+                        <div id="transcript" class="transcript">
+                            <div class="transcript-placeholder">
+                                <p>Start a conversation to see the live transcript.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="card analytics-card">
+                    <div class="card-header"><h3>Sentiment</h3></div>
+                    <div class="card-body">
+                        <div id="sentimentContent" class="analytics-content">
+                            <p class="no-data">No sentiment data yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card analytics-card">
+                    <div class="card-header"><h3>Intent</h3></div>
+                    <div class="card-body">
+                        <div id="intentContent" class="analytics-content">
+                            <p class="no-data">No intent data yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card analytics-card">
+                    <div class="card-header"><h3>Topics</h3></div>
+                    <div class="card-body">
+                        <div id="topicsContent" class="analytics-content">
+                            <p class="no-data">No topics detected yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card analytics-card">
+                    <div class="card-header"><h3>Agent Performance</h3></div>
+                    <div class="card-body">
+                        <div id="performanceContent" class="analytics-content">
+                            <p class="no-data">No performance data yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by Pipecat AI Flows • Real-time voice + analytics</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/voice.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "WELCOME10": {
+    "code": "WELCOME10",
+    "type": "percentage",
+    "value": 10,
+    "description": "10% off for new customers",
+    "min_purchase": 0,
+    "max_discount": 50,
+    "active": true
+  },
+  "SAVE20": {
+    "code": "SAVE20",
+    "type": "percentage",
+    "value": 20,
+    "description": "20% off for valued customers",
+    "min_purchase": 100,
+    "max_discount": 100,
+    "active": true
+  },
+  "FREESHIP": {
+    "code": "FREESHIP",
+    "type": "free_shipping",
+    "value": 0,
+    "description": "Free shipping on any order",
+    "min_purchase": 0,
+    "active": true
+  },
+  "SORRY25": {
+    "code": "SORRY25",
+    "type": "percentage",
+    "value": 25,
+    "description": "Apology discount for service issues",
+    "min_purchase": 0,
+    "max_discount": 150,
+    "active": true,
+    "internal_note": "Use for customer complaints/issues"
+  },
+  "VIP30": {
+    "code": "VIP30",
+    "type": "percentage",
+    "value": 30,
+    "description": "VIP customer retention discount",
+    "min_purchase": 150,
+    "max_discount": 200,
+    "active": true,
+    "internal_note": "Use to prevent churn"
+  },
+  "NEXTORDER15": {
+    "code": "NEXTORDER15",
+    "type": "percentage",
+    "value": 15,
+    "description": "15% off your next order",
+    "min_purchase": 50,
+    "max_discount": 75,
+    "active": true,
+    "single_use": true
+  }
+}
